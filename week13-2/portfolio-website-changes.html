@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Changes | Week 13-2</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="wrap page"><a class="back" href="index.html">← Week 13-2 home</a><p class="eyebrow">PROJECT NOTES / ROUTED PORTFOLIO</p><h1>From one page to routed views</h1><p class="lead">The portfolio exercise turns a collection of sections into addressable views. These notes describe the route plan and the React Router patterns to apply when adapting a portfolio.</p>
+<section class="panel"><h2>Planned route map</h2><table><thead><tr><th>Path</th><th>View</th><th>Router feature</th></tr></thead><tbody><tr><td><code>/</code></td><td>Introduction and featured work</td><td>Index route</td></tr><tr><td><code>/about</code></td><td>Bio and skills</td><td>Child route</td></tr><tr><td><code>/projects</code></td><td>Filterable project collection</td><td>State + data-driven cards</td></tr><tr><td><code>/projects/:id</code></td><td>Project detail</td><td><code>useParams</code></td></tr><tr><td><code>*</code></td><td>Helpful not-found page</td><td>Catch-all route</td></tr></tbody></table></section>
+<section class="panel"><h2>What changes in the app</h2><ul><li>Move each main section into its own page component and place shared navigation/footer in a layout with <code>&lt;Outlet /&gt;</code>.</li><li>Use <code>NavLink</code> for navigation so the current page is visibly active.</li><li>Keep project content in a JavaScript data array. Link each card to <code>/projects/:id</code> and look up its record from the URL parameter.</li><li>Keep filters in component state, or in search parameters when filtered views should be shareable.</li><li>Use <code>Link</code> for internal routes, <code>useNavigate</code> for actions, and a catch-all route for unknown paths.</li></ul></section>
+<section class="panel"><h2>Example nested route layout</h2><pre><code>function Layout() {
+  return (
+    &lt;&gt;
+      &lt;Navbar /&gt;
+      &lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  )
+}</code></pre><p class="callout">The portfolio challenge on this site is an interactive standalone illustration of these routes. The snippets here show the corresponding React Router implementation pattern.</p><a class="button" href="exercise_05_code_challenge_portfolio_app.html">Open portfolio app demo →</a></section>
+<footer>Week 13-2 · Portfolio routing notes · Otgonjargal Murun</footer></main></body></html>
