@@ -1,136 +1,384 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f19">
-  <meta name="description" content="Week 14-1 API integration challenge and exercises: GitHub repository search, fetch, async effects, JSON parsing, and response validation.">
-  <title>Week 14-1 | API Integration Lab</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 14-1 · API Integration & GitHub Portfolio</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b0f19;--panel:#121b2b;--panel2:#172033;--line:#2a3750;--text:#f8fafc;--muted:#a7b3c5;--blue:#38bdf8;--green:#7ee0bd;--red:#fca5a5;--yellow:#fcd34d}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:1.5rem;color:var(--text);background:radial-gradient(circle at 12% 5%,rgba(56,189,248,.09),transparent 35%),var(--bg);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-    .wrap{width:min(100%,1040px);margin:auto}.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0 1.4rem;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em;color:var(--text);text-decoration:none}.brand span,.eyebrow,.tag{color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:.45rem}nav a,.back{color:#bae6fd;text-decoration:none;padding:.35rem .65rem;border-radius:8px}nav a:hover,.back:hover{background:#172033}
-    .hero{padding:2.2rem 0 1.5rem}.eyebrow,.tag{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.04em;margin:.4rem 0 1rem}.hero h1 span{color:var(--blue)}.lead{max-width:760px;color:var(--muted);margin:0}
-    .section{margin:1rem 0 1.5rem;padding:1.3rem;border:1px solid var(--line);border-radius:16px;background:rgba(18,27,43,.88)}.section h2{margin:.2rem 0 .45rem;font-size:1.35rem}.section h3{margin:.9rem 0 .35rem;font-size:1rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.8rem;margin-top:1rem}.card{padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.card h3{margin:.2rem 0}.card p{margin:.4rem 0;color:var(--muted)}
-    button,input,select{font:inherit}button{padding:.55rem .9rem;border:1px solid #0284c7;border-radius:8px;background:#0369a1;color:white;font-weight:700;cursor:pointer}button:hover,button:focus-visible{background:#075985}button.secondary{border-color:var(--line);background:#172033;color:var(--text)}button:disabled{opacity:.55;cursor:not-allowed}input,select{max-width:100%;padding:.55rem .7rem;border:1px solid #40516d;border-radius:8px;background:#0b1220;color:var(--text)}label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem}.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}.row label{flex:1 1 220px}.row input{width:100%}.note{padding:.7rem .9rem;border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;background:#292414;color:#fef3c7}.good{color:var(--green)}.error{color:var(--red)}.status{min-height:1.6em;margin:.7rem 0;color:var(--muted)}
-    .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.75rem;margin:.9rem 0 0;padding:0;list-style:none}.repo{height:100%;display:flex;flex-direction:column;gap:.35rem;padding:.9rem;border:1px solid var(--line);border-radius:11px;color:inherit;text-decoration:none;background:#0d1626}.repo:hover,.repo:focus-visible{border-color:var(--blue);outline:2px solid transparent}.repo h3{overflow-wrap:anywhere;margin:0;color:#7dd3fc}.repo p{margin:0;color:var(--muted);font-size:.9rem}.meta{display:flex;flex-wrap:wrap;gap:.25rem .8rem;margin-top:auto;padding-top:.45rem;color:#cbd5e1;font-size:.8rem}.spinner{display:inline-block;width:1em;height:1em;margin-right:.45rem;border:2px solid #334155;border-top-color:var(--blue);border-radius:50%;vertical-align:-.15em;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    pre{max-width:100%;overflow:auto;padding:.9rem;border:1px solid var(--line);border-radius:10px;background:#080d16;color:#dbeafe;font: .84rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#bae6fd}.result{padding:.8rem;border:1px solid var(--line);border-radius:10px;background:#0b1220;overflow-wrap:anywhere}.result:empty{display:none}.post-title{font-size:1.1rem;color:#bae6fd}.log{min-height:3rem;max-height:160px;overflow:auto;padding:.7rem;border-radius:8px;background:#070b12;color:#a7f3d0;font: .8rem/1.5 ui-monospace,monospace}.log:empty::before{content:'Activity output will appear here';color:#64748b}footer{margin:2rem 0 1rem;color:var(--muted);font-size:.85rem;text-align:center}
-    @media(max-width:600px){body{padding:1rem}.section{padding:1rem}.top{align-items:flex-start}nav{width:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spinner{animation-duration:2s}}
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --error: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 64px;
+    }
+
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 6px 0 12px;
+      font-size: 22px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 14px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .result, .log {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      min-height: 44px;
+    }
+
+    .log {
+      max-height: 180px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .error {
+      color: var(--error);
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top"><a class="brand" href="../">MURUN / WEB PRO</a><nav aria-label="Week 14 sections"><a href="#challenge">Challenge</a><a href="#exercise-1">Exercise 1</a><a href="#exercise-2">Exercise 2</a><a href="#exercise-3">Exercise 3</a><a href="#exercise-4">Exercise 4</a></nav></header>
+  <div class="container">
+    <header>
+      <p class="tag">Week 14-1 · Web Programming</p>
+      <h1>API Integration & Fetch Patterns</h1>
+      <p class="muted">Async/await requests, response parsing, status handling, and live GitHub API rendering.</p>
+    </header>
+
     <main>
-      <section class="hero"><p class="eyebrow">WEB PROGRAMMING · WEEK 14-1</p><h1>API Integration <span>Lab</span></h1><p class="lead">A hands-on collection of the GitHub Repository Explorer challenge and four fetch exercises. Search public repositories, inspect loading and error states, and experiment with response bodies—all in one page.</p></section>
-
-      <section class="section" id="challenge">
-        <p class="tag">Challenge 01</p><h2>GitHub Repository Explorer</h2><p class="muted">Search a GitHub username to see up to 10 recently updated public repositories. Use the language filter to narrow the results.</p>
-        <form id="repo-form" class="row" role="search"><label for="github-user">GitHub username<input id="github-user" name="username" placeholder="e.g. octocat" autocomplete="off" required></label><button id="repo-submit" type="submit">Search repositories</button></form>
-        <p id="repo-status" class="status" role="status" aria-live="polite">Enter a username to get started. GitHub's unauthenticated API has a rate limit.</p>
-        <div id="repo-controls" hidden><label for="language-filter">Filter language<select id="language-filter"><option value="All">All languages</option></select></label><span id="repo-count" class="muted"></span></div>
-        <ul id="repo-list" class="repos" aria-label="GitHub repositories"></ul>
-        <details><summary>React implementation pattern</summary><pre><code>useEffect(() =&gt; {
-  if (!username) return
-  const controller = new AbortController()
-  async function loadRepos() {
-    try {
-      setLoading(true)
-      const response = await fetch(
-        `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=10&amp;sort=updated`,
-        { signal: controller.signal }
-      )
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      setRepos(await response.json())
-    } catch (error) {
-      if (error.name !== 'AbortError') setError(error.message)
-    } finally {
-      if (!controller.signal.aborted) setLoading(false)
-    }
-  }
-  loadRepos()
-  return () =&gt; controller.abort()
-}, [username])</code></pre></details>
+      <!-- Exercise 01 -->
+      <section class="section" id="exercise-1">
+        <p class="tag">Exercise 01</p>
+        <h2>Basic <code>fetch()</code> with <code>async / await</code></h2>
+        <p class="muted">Fetch a sample post from JSONPlaceholder and display the parsed title and body.</p>
+        <div class="row">
+          <button id="fetch-post" type="button">Fetch Post #1</button>
+        </div>
+        <div id="post-result" class="result" aria-live="polite">Click the button to load post data.</div>
       </section>
 
-      <section class="section" id="exercise-1"><p class="tag">Exercise 01</p><h2>Why can't the <code>useEffect</code> callback be async?</h2>
-        <p>An <code>async</code> function always returns a Promise. React expects an effect callback to return nothing or a cleanup function—not a Promise—so put the async work inside the effect instead.</p>
-        <pre><code>// Avoid: this effect callback returns a Promise
-useEffect(async () =&gt; { /* ... */ }, [])
-
-// Preferred: the effect itself can return cleanup
-useEffect(() =&gt; {
-  let active = true
-  async function load() {
-    const response = await fetch('/api/data')
-    const data = await response.json()
-    if (active) setData(data)
-  }
-  load()
-  return () =&gt; { active = false }
-}, [])</code></pre>
-        <div class="card"><h3>Try the cleanup lifecycle</h3><p>Mount both examples, then unmount before the one-second request simulation completes. The correct effect returns and runs cleanup; the async effect returns a Promise instead.</p><button id="mount-effects" type="button">Mount examples</button><button id="unmount-effects" class="secondary" type="button" disabled>Unmount</button><div id="effect-state" class="status" aria-live="polite">Not mounted.</div></div>
-      </section>
-
-      <section class="section" id="exercise-2"><p class="tag">Exercise 02</p><h2>Fetch a post on mount</h2><p class="muted">Enter a JSONPlaceholder post ID. The demo loads the post, displays loading/error/data states, and aborts a previous request when you load another ID.</p>
-        <form id="post-form" class="row"><label for="post-id">Post ID<input id="post-id" type="number" min="1" max="100" value="1" required></label><button id="post-submit" type="submit">Load post</button></form><div id="post-result" class="result" role="status" aria-live="polite"></div>
-        <details><summary>React component pattern</summary><pre><code>function PostDetail({ id }) {
-  const [post, setPost] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
+      <!-- Exercise 02 -->
+      <section class="section" id="exercise-2">
+        <p class="tag">Exercise 02</p>
+        <h2>AbortController & Cleanup</h2>
+        <p class="muted">Cancel in-flight requests when switching IDs quickly to avoid race conditions.</p>
+        <div class="row">
+          <button data-user-id="1" type="button">Load User 1</button>
+          <button data-user-id="2" class="secondary" type="button">Load User 2</button>
+          <button data-user-id="3" class="secondary" type="button">Load User 3</button>
+        </div>
+        <div id="user-result" class="result" aria-live="polite">Select a user to fetch.</div>
+        <details style="margin-top: 12px;">
+          <summary class="muted" style="cursor: pointer;">View React <code>useEffect</code> cleanup pattern</summary>
+          <pre><code>function useUser(id) {
   useEffect(() =&gt; {
     const controller = new AbortController()
     async function load() {
-      try {
-        const response = await fetch(
-          `https://jsonplaceholder.typicode.com/posts/${id}`,
-          { signal: controller.signal }
-        )
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        setPost(await response.json())
-      } catch (error) {
-        if (error.name !== 'AbortError') setError(error.message)
-      } finally {
-        if (!controller.signal.aborted) setLoading(false)
-      }
+      const res = await fetch(`/api/users/${id}`, { signal: controller.signal })
+      const data = await res.json()
+      setUser(data)
     }
     load()
     return () =&gt; controller.abort()
   }, [id])
-}</code></pre></details>
+}</code></pre>
+        </details>
       </section>
 
-      <section class="section" id="exercise-3"><p class="tag">Exercise 03</p><h2><code>JSON.parse(text)</code> vs <code>response.json()</code></h2>
-        <div class="grid"><article class="card"><h3><code>response.json()</code></h3><p>Fetch Response method; reads and parses the response body stream asynchronously. Returns a Promise.</p></article><article class="card"><h3><code>JSON.parse(text)</code></h3><p>JavaScript function; parses a JSON string already in memory synchronously. Returns the parsed value.</p></article></div>
+      <!-- Exercise 03 -->
+      <section class="section" id="exercise-3">
+        <p class="tag">Exercise 03</p>
+        <h2><code>JSON.parse(text)</code> vs <code>response.json()</code></h2>
+        <div class="grid">
+          <article class="card">
+            <h3><code>response.json()</code></h3>
+            <p>Fetch Response method; reads and parses the response body stream asynchronously. Returns a Promise.</p>
+          </article>
+          <article class="card">
+            <h3><code>JSON.parse(text)</code></h3>
+            <p>JavaScript function; parses a JSON string already in memory synchronously. Returns the parsed value.</p>
+          </article>
+        </div>
         <p class="note">A response body can be consumed only once. If you need both text and parsed data, clone the response before reading it twice.</p>
-        <div class="row"><button id="try-response-json" type="button">Use response.json()</button><button id="try-parse-text" class="secondary" type="button">Use JSON.parse(text)</button><button id="try-read-twice" class="secondary" type="button">Try reading twice</button></div><div id="json-result" class="result" aria-live="polite"></div>
+        <div class="row">
+          <button id="try-response-json" type="button">Use response.json()</button>
+          <button id="try-parse-text" class="secondary" type="button">Use JSON.parse(text)</button>
+          <button id="try-read-twice" class="secondary" type="button">Try reading twice</button>
+        </div>
+        <div id="json-result" class="result" aria-live="polite"></div>
       </section>
 
-      <section class="section" id="exercise-4"><p class="tag">Exercise 04</p><h2>Check status and content type</h2><p>Check <code>response.ok</code> (true for HTTP 200–299) before parsing. Read the <code>content-type</code> header to choose between JSON and plain text.</p>
+      <!-- Exercise 04 -->
+      <section class="section" id="exercise-4">
+        <p class="tag">Exercise 04</p>
+        <h2>Check status and content type</h2>
+        <p>Check <code>response.ok</code> (true for HTTP 200–299) before parsing. Read the <code>content-type</code> header to choose between JSON and plain text.</p>
         <pre><code>const response = await fetch(url)
 const contentType = response.headers.get('content-type') || ''
 if (!response.ok) throw new Error(`HTTP ${response.status}`)
 const data = contentType.includes('application/json')
   ? await response.json()
   : await response.text()</code></pre>
-        <p class="muted">Inspect a JSON success, a not-found response, and a plain-text response:</p><div class="row"><button data-inspect="https://jsonplaceholder.typicode.com/posts/1">JSON · 200</button><button class="secondary" data-inspect="https://jsonplaceholder.typicode.com/posts/99999">JSON · 404</button><button class="secondary" data-inspect="https://api.github.com/zen">Plain text</button></div><div id="inspect-result" class="result" aria-live="polite"></div>
+        <p class="muted">Inspect a JSON success, a not-found response, and a plain-text response:</p>
+        <div class="row">
+          <button data-inspect="https://jsonplaceholder.typicode.com/posts/1" type="button">JSON · 200</button>
+          <button class="secondary" data-inspect="https://jsonplaceholder.typicode.com/posts/99999" type="button">JSON · 404</button>
+          <button class="secondary" data-inspect="https://api.github.com/zen" type="button">Plain text</button>
+        </div>
+        <div id="inspect-result" class="result" aria-live="polite"></div>
       </section>
 
-      <section class="section"><div class="row" style="justify-content:space-between"><h2>Activity log</h2><button id="clear-log" class="secondary" type="button">Clear log</button></div><div id="log" class="log" aria-live="polite"></div></section>
+      <!-- Challenge: GitHub Portfolio (murun05) -->
+      <section class="section" id="challenge-portfolio">
+        <p class="tag">Challenge · GitHub Portfolio</p>
+        <h2 id="gh-hero-title">murun05</h2>
+        <p class="muted" id="gh-hero-bio">
+          Live profile and public repositories fetched directly from GitHub.
+        </p>
+
+        <div class="row">
+          <a href="https://github.com/murun05" target="_blank" rel="noreferrer">
+            <button type="button">GitHub Profile ↗</button>
+          </a>
+          <a href="https://github.com/murun05?tab=repositories" target="_blank" rel="noreferrer">
+            <button type="button" class="secondary">All Repositories ↗</button>
+          </a>
+        </div>
+
+        <div class="grid" style="margin-top: 16px;">
+          <article class="card">
+            <div class="row" style="align-items: center; margin-top: 0;">
+              <img
+                id="gh-avatar"
+                src="https://github.com/murun05.png"
+                alt="murun05 avatar"
+                style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover;"
+              />
+              <div>
+                <h3 id="gh-name" style="margin: 0;">Loading profile…</h3>
+                <p class="muted" id="gh-location" style="margin: 4px 0 0;">github.com/murun05</p>
+              </div>
+            </div>
+            <p id="gh-bio" style="margin: 12px 0 0;">Fetching details from GitHub API…</p>
+          </article>
+
+          <article class="card">
+            <h3>GitHub Metrics</h3>
+            <div class="grid" id="gh-stats" style="grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;">
+              <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Repositories</p></div>
+              <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Followers</p></div>
+              <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Following</p></div>
+              <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Recent Stars</p></div>
+            </div>
+          </article>
+        </div>
+
+        <h3 style="margin-top: 24px;">Latest Repositories</h3>
+        <div class="grid" id="gh-repos">
+          <article class="card">
+            <p class="muted">Loading public repositories…</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Activity Log -->
+      <section class="section">
+        <div class="row" style="justify-content: space-between; margin-top: 0;">
+          <h2 style="margin: 0;">Activity log</h2>
+          <button id="clear-log" class="secondary" type="button">Clear log</button>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
     </main>
-    <footer><a class="back" href="../">← Back to Web Pro home</a><p>Week 14-1 · API Integration with React concepts</p></footer>
+
+    <footer>
+      <a class="back" href="../">← Back to Web Pro home</a>
+      <p style="margin: 0;">Week 14-1 · API Integration with React concepts</p>
+    </footer>
   </div>
+
   <script>
     const $ = (selector) => document.querySelector(selector);
     const logBox = $('#log');
+
     function log(...values) {
       const line = document.createElement('div');
-      line.textContent = values.map((value) => typeof value === 'string' ? value : JSON.stringify(value)).join(' ');
+      line.textContent = values
+        .map((value) => (typeof value === 'string' ? value : JSON.stringify(value)))
+        .join(' ');
       logBox.append(line);
       logBox.scrollTop = logBox.scrollHeight;
     }
+
     function showError(container, error) {
       container.replaceChildren();
       const message = document.createElement('p');
@@ -139,193 +387,192 @@ const data = contentType.includes('application/json')
       container.append(message);
     }
 
-    // Challenge: fetch and filter public repositories for a GitHub user.
-    const repoForm = $('#repo-form');
-    const repoInput = $('#github-user');
-    const repoSubmit = $('#repo-submit');
-    const repoStatus = $('#repo-status');
-    const repoList = $('#repo-list');
-    const languageFilter = $('#language-filter');
-    const repoControls = $('#repo-controls');
-    const repoCount = $('#repo-count');
-    let repoController = null;
-    let currentRepos = [];
-    let currentLanguage = 'All';
-    function renderRepos() {
-      const filtered = currentLanguage === 'All' ? currentRepos : currentRepos.filter((repo) => (repo.language || 'Other') === currentLanguage);
-      repoList.replaceChildren();
-      repoCount.textContent = `${filtered.length} shown · ${currentRepos.length} total`;
-      for (const repo of filtered) {
-        const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.className = 'repo';
-        link.href = repo.html_url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        const title = document.createElement('h3');
-        title.textContent = repo.name;
-        const description = document.createElement('p');
-        description.textContent = repo.description || 'No description provided.';
-        const meta = document.createElement('div');
-        meta.className = 'meta';
-        const updated = repo.updated_at ? new Date(repo.updated_at).toLocaleDateString() : 'Unknown';
-        meta.textContent = `⭐ ${new Intl.NumberFormat().format(repo.stargazers_count)} · ${repo.language || 'Other'} · Updated ${updated}`;
-        link.append(title, description, meta);
-        item.append(link);
-        repoList.append(item);
-      }
-    }
-    languageFilter.addEventListener('change', () => { currentLanguage = languageFilter.value; renderRepos(); });
-    repoForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const username = repoInput.value.trim();
-      if (!username) return;
-      if (repoController) repoController.abort();
-      const controller = new AbortController();
-      repoController = controller;
-      repoSubmit.disabled = true;
-      repoStatus.className = 'status';
-      repoStatus.innerHTML = '<span class="spinner" aria-hidden="true"></span>Loading repositories…';
-      repoList.replaceChildren();
-      repoControls.hidden = true;
+    $('#clear-log').addEventListener('click', () => {
+      logBox.replaceChildren();
+    });
+
+    // Exercise 01
+    $('#fetch-post').addEventListener('click', async () => {
+      const out = $('#post-result');
+      out.textContent = 'Loading post...';
       try {
-        const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=10&sort=updated`;
-        log('GET', url);
-        const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } });
-        log('GitHub response:', response.status);
-        if (response.status === 404) throw new Error(`GitHub user “${username}” was not found.`);
-        if (response.status === 403 || response.status === 429) throw new Error('GitHub API rate limit reached. Please wait and try again.');
-        if (!response.ok) throw new Error(`GitHub request failed (HTTP ${response.status}).`);
-        const repos = await response.json();
-        if (controller.signal.aborted) return;
-        currentRepos = repos;
-        const languages = ['All', ...new Set(repos.map((repo) => repo.language || 'Other'))];
-        languageFilter.replaceChildren(...languages.map((language) => new Option(language === 'All' ? 'All languages' : language, language)));
-        currentLanguage = 'All';
-        repoControls.hidden = repos.length === 0;
-        renderRepos();
-        repoStatus.textContent = repos.length ? `Showing the most recently updated public repositories for @${username}.` : `@${username} has no public repositories.`;
-        repoStatus.className = 'status good';
-      } catch (error) {
-        if (error.name === 'AbortError') { log('Previous GitHub search cancelled.'); return; }
-        repoStatus.textContent = error.message;
-        repoStatus.className = 'status error';
-        log('GitHub search error:', error.message);
-      } finally {
-        if (repoController === controller) {
-          repoController = null;
-          repoSubmit.disabled = false;
+        const res = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const post = await res.json();
+        out.innerHTML = `<strong>${post.title}</strong><p class="muted" style="margin:6px 0 0;">${post.body}</p>`;
+        log('[Ex 01] Loaded post:', post.id);
+      } catch (err) {
+        showError(out, err);
+        log('[Ex 01] Error:', err.message);
+      }
+    });
+
+    // Exercise 02
+    let userController = null;
+    document.querySelectorAll('[data-user-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.userId;
+        const out = $('#user-result');
+        if (userController) userController.abort();
+        userController = new AbortController();
+        out.textContent = `Loading user ${id}...`;
+        try {
+          const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
+            signal: userController.signal
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const user = await res.json();
+          out.innerHTML = `<strong>${user.name}</strong> (@${user.username}) · <span class="muted">${user.email}</span>`;
+          log('[Ex 02] Loaded user:', user.name);
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            log('[Ex 02] Aborted previous request');
+            return;
+          }
+          showError(out, err);
         }
+      });
+    });
+
+    // Exercise 03
+    $('#try-response-json').addEventListener('click', async () => {
+      const out = $('#json-result');
+      try {
+        const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+        const data = await res.json();
+        out.textContent = `response.json() → title: "${data.title}"`;
+        log('[Ex 03] Parsed with response.json()');
+      } catch (err) {
+        showError(out, err);
       }
     });
 
-    // Exercise 1: demonstrate why cleanup must be returned synchronously.
-    let effectTimer = null;
-    let effectMounted = false;
-    $('#mount-effects').addEventListener('click', () => {
-      if (effectMounted) return;
-      effectMounted = true;
-      $('#mount-effects').disabled = true;
-      $('#unmount-effects').disabled = false;
-      $('#effect-state').textContent = 'Mounted both examples. Unmount within one second to compare cleanup behavior.';
-      log('Mounted examples: async callback returns a Promise; ordinary callback returns cleanup.');
-      effectTimer = setTimeout(() => {
-        if (effectMounted) log('Async example: load completed while mounted.');
-        else log('Async example: async work completed after unmount (no cleanup was registered).');
-        $('#effect-state').textContent = effectMounted ? 'Load completed. Unmount to run the proper cleanup.' : 'Load finished after unmount; only the ordinary effect cleanup ran.';
-      }, 1000);
-    });
-    $('#unmount-effects').addEventListener('click', () => {
-      if (!effectMounted) return;
-      effectMounted = false;
-      clearTimeout(effectTimer);
-      $('#mount-effects').disabled = false;
-      $('#unmount-effects').disabled = true;
-      $('#effect-state').textContent = 'Unmounted. The regular effect cleanup ran; the async effect did not provide one.';
-      log('Unmount: ✅ regular cleanup ran; ❌ Promise-returning async effect had no registered cleanup.');
-    });
-
-    // Exercise 2: fetch post on demand, with cancellation and clear states.
-    let postController = null;
-    $('#post-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const id = Number($('#post-id').value);
-      const output = $('#post-result');
-      if (!Number.isInteger(id) || id < 1 || id > 100) { output.textContent = 'Enter a post ID from 1 to 100.'; return; }
-      if (postController) postController.abort();
-      const controller = new AbortController();
-      postController = controller;
-      output.innerHTML = '<span class="spinner" aria-hidden="true"></span>Loading post…';
+    $('#try-parse-text').addEventListener('click', async () => {
+      const out = $('#json-result');
       try {
-        const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, { signal: controller.signal });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const post = await response.json();
-        if (controller.signal.aborted) return;
-        output.replaceChildren();
-        const title = document.createElement('h3');
-        title.className = 'post-title';
-        title.textContent = `#${post.id} · ${post.title}`;
-        const body = document.createElement('p');
-        body.textContent = post.body;
-        output.append(title, body);
-        log(`Loaded post ${post.id}.`);
-      } catch (error) {
-        if (error.name !== 'AbortError') { showError(output, error); log('Post fetch error:', error.message); }
-      } finally {
-        if (postController === controller) postController = null;
+        const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+        const rawText = await res.text();
+        const data = JSON.parse(rawText);
+        out.textContent = `JSON.parse(text) → length: ${rawText.length} chars, id: ${data.id}`;
+        log('[Ex 03] Parsed with JSON.parse(text)');
+      } catch (err) {
+        showError(out, err);
       }
     });
-    $('#post-form').requestSubmit();
 
-    // Exercise 3: response.json(), parse text manually, and body stream single-use.
-    const JSON_URL = 'https://jsonplaceholder.typicode.com/todos/1';
-    async function runJsonDemo(mode) {
-      const output = $('#json-result');
-      output.textContent = 'Fetching sample JSON…';
+    $('#try-read-twice').addEventListener('click', async () => {
+      const out = $('#json-result');
       try {
-        const response = await fetch(JSON_URL);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        if (mode === 'json') {
-          const parsed = response.json();
-          log('response.json() returns:', Object.prototype.toString.call(parsed), '(Promise)');
-          const data = await parsed;
-          output.textContent = `response.json() parsed object: ${JSON.stringify(data, null, 2)}`;
-        } else if (mode === 'text') {
-          const text = await response.text();
-          const data = JSON.parse(text);
-          output.textContent = `response.text() returns a string; JSON.parse(text) converts it to an object:\n${JSON.stringify(data, null, 2)}`;
-        } else {
-          await response.text();
-          try { await response.json(); } catch (error) { output.textContent = `Second body read failed: ${error.name}: ${error.message}`; }
+        const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+        await res.text();
+        await res.json();
+      } catch (err) {
+        showError(out, err);
+        log('[Ex 03] Expected error reading body twice:', err.message);
+      }
+    });
+
+    // Exercise 04
+    document.querySelectorAll('[data-inspect]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const url = btn.dataset.inspect;
+        const out = $('#inspect-result');
+        out.textContent = `Fetching ${url}...`;
+        try {
+          const response = await fetch(url);
+          const contentType = response.headers.get('content-type') || '';
+          if (!response.ok) throw new Error(`HTTP ${response.status} (${response.statusText || 'Error'})`);
+          const data = contentType.includes('application/json')
+            ? await response.json()
+            : await response.text();
+          out.textContent = typeof data === 'string' ? data : JSON.stringify(data);
+          log('[Ex 04] Inspected:', url, '→', response.status);
+        } catch (err) {
+          showError(out, err);
+          log('[Ex 04] Inspect failed:', err.message);
         }
-        log('JSON parsing demo:', mode);
-      } catch (error) { showError(output, error); log('JSON demo error:', error.message); }
-    }
-    $('#try-response-json').addEventListener('click', () => runJsonDemo('json'));
-    $('#try-parse-text').addEventListener('click', () => runJsonDemo('text'));
-    $('#try-read-twice').addEventListener('click', () => runJsonDemo('twice'));
+      });
+    });
 
-    // Exercise 4: inspect status and content type, choosing the correct parser.
-    $('#exercise-4').querySelectorAll('[data-inspect]').forEach((button) => button.addEventListener('click', async () => {
-      const output = $('#inspect-result');
-      const url = button.dataset.inspect;
-      output.textContent = 'Requesting response…';
+    // Challenge: GitHub Portfolio (murun05)
+    (async function loadGitHubPortfolio() {
+      const username = 'murun05';
+      const byId = (id) => document.getElementById(id);
+
+      const escapeHTML = (str) =>
+        String(str).replace(/[&<>"]/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;'
+        }[c]));
+
       try {
-        const response = await fetch(url);
-        const contentType = response.headers.get('content-type') || '(not provided)';
-        log(url, '→', response.status, 'ok:', response.ok, 'content-type:', contentType);
-        if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-        const data = contentType.includes('application/json') ? await response.json() : await response.text();
-        output.replaceChildren();
-        const summary = document.createElement('p');
-        summary.className = 'good';
-        summary.textContent = `Status ${response.status} · ok: ${response.ok} · ${contentType}`;
-        const pre = document.createElement('pre');
-        pre.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
-        output.append(summary, pre);
-      } catch (error) { showError(output, error); log('Response inspection error:', error.message); }
-    }));
-    $('#clear-log').addEventListener('click', () => logBox.replaceChildren());
+        const [profileRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${username}`),
+          fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`)
+        ]);
+
+        if (!profileRes.ok || !reposRes.ok) {
+          throw new Error('Could not load GitHub data right now.');
+        }
+
+        const [profile, repos] = await Promise.all([
+          profileRes.json(),
+          reposRes.json()
+        ]);
+
+        const displayName = profile.name || profile.login;
+        byId('gh-avatar').src = profile.avatar_url;
+        byId('gh-hero-title').textContent = displayName;
+        byId('gh-name').textContent = displayName;
+        byId('gh-bio').textContent =
+          profile.bio || 'Building web projects and exploring software engineering.';
+        byId('gh-location').textContent =
+          [profile.location, profile.blog].filter(Boolean).join(' · ') ||
+          `github.com/${username}`;
+
+        const recentStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+
+        byId('gh-stats').innerHTML = [
+          [profile.public_repos, 'Repositories'],
+          [profile.followers, 'Followers'],
+          [profile.following, 'Following'],
+          [recentStars, 'Recent Stars']
+        ]
+          .map(
+            ([value, label]) => `
+              <div>
+                <strong>${value}</strong>
+                <p class="muted" style="margin: 2px 0 0;">${label}</p>
+              </div>`
+          )
+          .join('');
+
+        byId('gh-repos').innerHTML = repos.length
+          ? repos
+              .map(
+                (repo) => `
+                <article class="card">
+                  <h3>${escapeHTML(repo.name)}</h3>
+                  <p class="muted">${escapeHTML(repo.description || 'No description provided.')}</p>
+                  <div class="row" style="justify-content: space-between; align-items: center; margin-top: 12px;">
+                    <span class="muted">★ ${repo.stargazers_count} · ${escapeHTML(repo.language || 'Code')}</span>
+                    <a href="${repo.html_url}" target="_blank" rel="noreferrer">Open ↗</a>
+                  </div>
+                </article>`
+              )
+              .join('')
+          : `<article class="card"><p class="muted">No public repositories found.</p></article>`;
+
+        log('[Challenge] Loaded GitHub profile & repos for', username);
+      } catch (err) {
+        byId('gh-name').textContent = 'GitHub Profile Unavailable';
+        byId('gh-bio').textContent = err.message;
+        byId('gh-repos').innerHTML = `<article class="card"><p class="muted">Failed to load repositories. Check your connection or API rate limits.</p></article>`;
+        log('[Challenge] Error:', err.message);
+      }
+    })();
   </script>
 </body>
 </html>
