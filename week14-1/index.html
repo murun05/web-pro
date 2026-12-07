@@ -9,19 +9,19 @@
   <style>
     :root{color-scheme:dark;--bg:#0b0f19;--panel:#121b2b;--panel2:#172033;--line:#2a3750;--text:#f8fafc;--muted:#a7b3c5;--blue:#38bdf8;--green:#7ee0bd;--red:#fca5a5;--yellow:#fcd34d}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:1.5rem;color:var(--text);background:radial-gradient(circle at 12% 5%,rgba(56,189,248,.09),transparent 35%),var(--bg);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-    .wrap{width:min(100%,1040px);margin:auto}.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0 1.4rem;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em;color:var(--text);text-decoration:none}.brand span,.eyebrow,.tag{color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:.45rem}nav a,.back{color:#bae6fd;text-decoration:none;padding:.35rem .65rem;border-radius:8px}nav a:hover,.back:hover{background:#172033}
+    .wrap{width:min(100%,1040px);margin:auto}.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0 1.4rem;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em;color:var(--text);text-decoration:none}.brand span,.eyebrow,.tag{color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:.45rem}nav a,.back{color:#bae6fd;text-decoration:none;padding:.35rem .6rem;border-radius:8px}nav a:hover,.back:hover{background:#172033}
     .hero{padding:2.2rem 0 1.5rem}.eyebrow,.tag{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.04em;margin:.4rem 0 1rem}.hero h1 span{color:var(--blue)}.lead{max-width:760px;color:var(--muted);margin:0}
-    .section{margin:1rem 0 1.5rem;padding:1.3rem;border:1px solid var(--line);border-radius:16px;background:rgba(18,27,43,.88)}.section h2{margin:.2rem 0 .45rem;font-size:1.35rem}.section h3{margin:.9rem 0 .35rem;font-size:1rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.8rem;margin-top:1rem}.card{padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.card h3{margin:.2rem 0}.card p{margin:.4rem 0;color:var(--muted)}
+    .section{margin:1rem 0 1.5rem;padding:1.3rem;border:1px solid var(--line);border-radius:16px;background:rgba(18,27,43,.88)}.section h2{margin:.2rem 0 .45rem;font-size:1.35rem}.section h3{margin:.9rem 0 .35rem;font-size:1.05rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.8rem;margin-top:1rem}.card{padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.card h3{margin:.2rem 0}.card p{margin:.4rem 0;color:var(--muted)}
     button,input,select{font:inherit}button{padding:.55rem .9rem;border:1px solid #0284c7;border-radius:8px;background:#0369a1;color:white;font-weight:700;cursor:pointer}button:hover,button:focus-visible{background:#075985}button.secondary{border-color:var(--line);background:#172033;color:var(--text)}button:disabled{opacity:.55;cursor:not-allowed}input,select{max-width:100%;padding:.55rem .7rem;border:1px solid #40516d;border-radius:8px;background:#0b1220;color:var(--text)}label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem}.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}.row label{flex:1 1 220px}.row input{width:100%}.note{padding:.7rem .9rem;border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;background:#292414;color:#fef3c7}.good{color:var(--green)}.error{color:var(--red)}.status{min-height:1.6em;margin:.7rem 0;color:var(--muted)}
     .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.75rem;margin:.9rem 0 0;padding:0;list-style:none}.repo{height:100%;display:flex;flex-direction:column;gap:.35rem;padding:.9rem;border:1px solid var(--line);border-radius:11px;color:inherit;text-decoration:none;background:#0d1626}.repo:hover,.repo:focus-visible{border-color:var(--blue);outline:2px solid transparent}.repo h3{overflow-wrap:anywhere;margin:0;color:#7dd3fc}.repo p{margin:0;color:var(--muted);font-size:.9rem}.meta{display:flex;flex-wrap:wrap;gap:.25rem .8rem;margin-top:auto;padding-top:.45rem;color:#cbd5e1;font-size:.8rem}.spinner{display:inline-block;width:1em;height:1em;margin-right:.45rem;border:2px solid #334155;border-top-color:var(--blue);border-radius:50%;vertical-align:-.15em;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    pre{max-width:100%;overflow:auto;padding:.9rem;border:1px solid var(--line);border-radius:10px;background:#080d16;color:#dbeafe;font: .84rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#bae6fd}.result{padding:.8rem;border:1px solid var(--line);border-radius:10px;background:#0b1220;overflow-wrap:anywhere}.result:empty{display:none}.post-title{font-size:1.1rem;color:#bae6fd}.log{min-height:3rem;max-height:160px;overflow:auto;padding:.7rem;border-radius:8px;background:#070b12;color:#a7f3d0;font: .8rem/1.5 ui-monospace,monospace}.log:empty::before{content:'Activity output will appear here';color:#64748b}footer{margin:2rem 0 1rem;color:var(--muted);font-size:.85rem;text-align:center}
+    pre{max-width:100%;overflow:auto;padding:.9rem;border:1px solid var(--line);border-radius:10px;background:#080d16;color:#dbeafe;font:.84rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#bae6fd}.result{padding:.8rem;border:1px solid var(--line);border-radius:10px;background:#0b1220;overflow-wrap:anywhere}.result:empty{display:none}.post-title{font-size:1.1rem;color:#bae6fd}.log{min-height:3rem;max-height:160px;overflow:auto;padding:.7rem;border-radius:8px;background:#070b12;color:#a7f3d0;font:.8rem/1.5 ui-monospace,monospace}.log:empty::before{content:'Activity output will appear here';color:#64748b}footer{margin:2rem 0 1rem;color:var(--muted);font-size:.85rem;text-align:center}
     @media(max-width:600px){body{padding:1rem}.section{padding:1rem}.top{align-items:flex-start}nav{width:100%}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spinner{animation-duration:2s}}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="top"><a class="brand" href="../">MURUN / WEB PRO</a><nav aria-label="Week 14 sections"><a href="#challenge">Challenge</a><a href="#exercise-1">Exercise 1</a><a href="#exercise-2">Exercise 2</a><a href="#exercise-3">Exercise 3</a><a href="#exercise-4">Exercise 4</a></nav></header>
+    <header class="top"><a class="brand" href="../">MURUN / WEB PRO</a><nav aria-label="Week 14 sections"><a href="#challenge">Challenge</a><a href="github-powered-portfolio.html">GitHub Portfolio</a><a href="#exercise-1">Exercise 1</a><a href="#exercise-2">Exercise 2</a><a href="#exercise-3">Exercise 3</a><a href="#exercise-4">Exercise 4</a></nav></header>
     <main>
       <section class="hero"><p class="eyebrow">WEB PROGRAMMING · WEEK 14-1</p><h1>API Integration <span>Lab</span></h1><p class="lead">A hands-on collection of the GitHub Repository Explorer challenge and four fetch exercises. Search public repositories, inspect loading and error states, and experiment with response bodies—all in one page.</p></section>
 
@@ -70,7 +70,7 @@ useEffect(() =&gt; {
   load()
   return () =&gt; { active = false }
 }, [])</code></pre>
-        <div class="card"><h3>Try the cleanup lifecycle</h3><p>Mount both examples, then unmount before the one-second request simulation completes. The correct effect returns and runs cleanup; the async effect returns a Promise instead.</p><button id="mount-effects" type="button">Mount examples</button><button id="unmount-effects" class="secondary" type="button" disabled>Unmount</button><div id="effect-state" class="status" aria-live="polite">Not mounted.</div></div>
+        <div class="card"><h3>Try the cleanup lifecycle</h3><p>Mount both examples, then unmount before the one-second request simulation completes. The correct effect returns and runs cleanup; the async callback does not register cleanup.</p><button id="mount-effects" type="button">Mount examples</button><button id="unmount-effects" class="secondary" type="button" disabled>Unmount</button><div id="effect-state" class="status" aria-live="polite">Not mounted.</div></div>
       </section>
 
       <section class="section" id="exercise-2"><p class="tag">Exercise 02</p><h2>Fetch a post on mount</h2><p class="muted">Enter a JSONPlaceholder post ID. The demo loads the post, displays loading/error/data states, and aborts a previous request when you load another ID.</p>
@@ -108,7 +108,7 @@ useEffect(() =&gt; {
         <div class="row"><button id="try-response-json" type="button">Use response.json()</button><button id="try-parse-text" class="secondary" type="button">Use JSON.parse(text)</button><button id="try-read-twice" class="secondary" type="button">Try reading twice</button></div><div id="json-result" class="result" aria-live="polite"></div>
       </section>
 
-      <section class="section" id="exercise-4"><p class="tag">Exercise 04</p><h2>Check status and content type</h2><p>Check <code>response.ok</code> (true for HTTP 200–299) before parsing. Read the <code>content-type</code> header to choose between JSON and plain text.</p>
+      <section class="section" id="exercise-4"><p class="tag">Exercise 04</p><h2>Check status and content type</h2><p>Check <code>response.ok</code> (true for HTTP 200–299) before parsing. Read the <code>content-type</code> header to decide between JSON and plain text.</p>
         <pre><code>const response = await fetch(url)
 const contentType = response.headers.get('content-type') || ''
 if (!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -139,44 +139,15 @@ const data = contentType.includes('application/json')
       container.append(message);
     }
 
-<div class="grid" style="margin-top: 16px;">
-    <article class="card">
-      <div class="row" style="align-items: center;">
-        <img
-          id="gh-avatar"
-          src="https://github.com/murun05.png"
-          alt="murun05 avatar"
-          style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover;"
-        />
-        <div>
-          <h3 id="gh-name" style="margin: 0;">Loading profile…</h3>
-          <p class="muted" id="gh-location" style="margin: 4px 0 0;">github.com/murun05</p>
-        </div>
-      </div>
-      <p id="gh-bio" style="margin-top: 12px;">Fetching details from GitHub API…</p>
-    </article>
+    const ghProfileUrl = 'https://api.github.com/users/murun05';
+    fetch(ghProfileUrl, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((response) => response.ok ? response.json() : null)
+      .then((profile) => {
+        if (!profile) return;
+        log('Loaded GitHub profile:', profile.login);
+      })
+      .catch((error) => log('GitHub profile request failed:', error.message));
 
-    <article class="card">
-      <h3>GitHub Metrics</h3>
-      <div class="grid" id="gh-stats" style="grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;">
-        <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Repositories</p></div>
-        <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Followers</p></div>
-        <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Following</p></div>
-        <div><strong>—</strong><p class="muted" style="margin: 2px 0 0;">Recent Stars</p></div>
-      </div>
-    </article>
-  </div>
-
-  <!-- Latest Repositories -->
-  <h3 style="margin-top: 24px;">Latest Repositories</h3>
-  <div class="grid" id="gh-repos">
-    <article class="card">
-      <p class="muted">Loading public repositories…</p>
-    </article>
-  </div>
-</section>
-    
-    // Challenge: fetch and filter public repositories for a GitHub user.
     const repoForm = $('#repo-form');
     const repoInput = $('#github-user');
     const repoSubmit = $('#repo-submit');
@@ -256,7 +227,6 @@ const data = contentType.includes('application/json')
       }
     });
 
-    // Exercise 1: demonstrate why cleanup must be returned synchronously.
     let effectTimer = null;
     let effectMounted = false;
     $('#mount-effects').addEventListener('click', () => {
@@ -282,7 +252,6 @@ const data = contentType.includes('application/json')
       log('Unmount: ✅ regular cleanup ran; ❌ Promise-returning async effect had no registered cleanup.');
     });
 
-    // Exercise 2: fetch post on demand, with cancellation and clear states.
     let postController = null;
     $('#post-form').addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -314,7 +283,6 @@ const data = contentType.includes('application/json')
     });
     $('#post-form').requestSubmit();
 
-    // Exercise 3: response.json(), parse text manually, and body stream single-use.
     const JSON_URL = 'https://jsonplaceholder.typicode.com/todos/1';
     async function runJsonDemo(mode) {
       const output = $('#json-result');
@@ -342,7 +310,6 @@ const data = contentType.includes('application/json')
     $('#try-parse-text').addEventListener('click', () => runJsonDemo('text'));
     $('#try-read-twice').addEventListener('click', () => runJsonDemo('twice'));
 
-    // Exercise 4: inspect status and content type, choosing the correct parser.
     $('#exercise-4').querySelectorAll('[data-inspect]').forEach((button) => button.addEventListener('click', async () => {
       const output = $('#inspect-result');
       const url = button.dataset.inspect;
