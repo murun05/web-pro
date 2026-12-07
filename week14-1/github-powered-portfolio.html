@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="description" content="Build a GitHub-powered React Router portfolio using GitHub's API, a reusable fetch hook, repository details, commits, and profile information.">
+  <title>GitHub-Powered Portfolio | API Integration Lab</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0f19;--panel:#121b2b;--panel2:#172033;--line:#2a3750;--text:#f8fafc;--muted:#a7b3c5;--blue:#38bdf8;--green:#7ee0bd;--yellow:#fcd34d}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:1.5rem;color:var(--text);background:radial-gradient(circle at 12% 5%,rgba(56,189,248,.09),transparent 35%),var(--bg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(100%,900px);margin:auto}.top,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}a{color:var(--blue)}.brand{font-weight:800;letter-spacing:.08em;text-decoration:none}.hero{padding:2.5rem 0 1.5rem}.eyebrow,.tag{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;margin:.5rem 0}h1 span{color:var(--blue)}.lead,.muted{color:var(--muted)}.section,.card{border:1px solid var(--line);border-radius:16px;background:rgba(18,27,43,.9)}.section{margin:1rem 0;padding:1.4rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.8rem}.card{padding:1rem;background:var(--panel2)}h2{font-size:1.35rem;margin:.2rem 0 .6rem}h3{margin:.2rem 0 .5rem}.pill{display:inline-block;padding:.2rem .65rem;border:1px solid var(--line);border-radius:999px;color:var(--green);font-size:.85rem}li{margin:.35rem 0}code{color:#dbeafe;background:#080d16;padding:.1rem .3rem;border-radius:4px}footer{margin-top:2rem;border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}@media(max-width:600px){body{padding:1rem}.section{padding:1rem}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="../">MURUN / WEB PRO</a>
+      <a href="index.html">← Week 14-1 API Integration Lab</a>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">WEB PROGRAMMING · API INTEGRATION CHALLENGE</p>
+        <h1>GitHub-powered <span>Portfolio</span></h1>
+        <p class="lead">Build a React Router portfolio connected to the GitHub API. Turn live repository and profile data into a browsable project showcase.</p>
+        <a class="pill" href="https://github.com/murun05" target="_blank" rel="noopener noreferrer">GitHub · murun05 ↗</a>
+      </section>
+
+      <section class="section">
+        <p class="tag">Challenge</p>
+        <h2>Build the portfolio</h2>
+        <p>Create a React application with routes for the project list, individual repository details, and your profile. Fetch public GitHub data at runtime and provide clear loading, error, and empty states.</p>
+      </section>
+
+      <section class="section">
+        <p class="tag">Requirements</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Reusable data fetching</h3>
+            <p>Implement <code>src/hooks/useFetch.js</code> as a reusable hook. It should expose the fetched data, loading state, and errors, and cancel an in-flight request when the component unmounts or its request changes.</p>
+          </article>
+          <article class="card">
+            <h3>Projects page</h3>
+            <p>List the user's public repositories from the GitHub API. Include a language filter so visitors can narrow the project list.</p>
+          </article>
+          <article class="card">
+            <h3>Repository detail</h3>
+            <p>Implement <code>/projects/:name</code>. Show the selected repository and its latest commits: display 3 by default, with an option to request 5.</p>
+          </article>
+          <article class="card">
+            <h3>About page</h3>
+            <p>Use the GitHub profile API to show the user's avatar, bio, and follower count.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="tag">Routes &amp; checklist</p>
+        <ul>
+          <li><code>/projects</code> — repository cards and a language filter.</li>
+          <li><code>/projects/:name</code> — repository details, latest commits, and a 3-or-5 commit selection.</li>
+          <li><code>/about</code> — GitHub avatar, bio, and followers.</li>
+          <li>Use <code>useFetch</code> consistently and handle loading, failed requests, and empty results.</li>
+          <li>Keep API requests cancellable to avoid stale updates when navigating or changing requests.</li>
+        </ul>
+        <p class="muted">This challenge practices the GitHub API portfolio code challenge, React Router, reusable hooks, asynchronous fetch, and request cleanup.</p>
+      </section>
+    </main>
+    <footer><span>Week 14-1 · API Integration</span><a href="index.html">Back to the lab</a></footer>
+  </div>
+</body>
+</html>
