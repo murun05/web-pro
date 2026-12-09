@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CommonJS Module | Week 15</title><link rel="stylesheet" href="week15.css"></head>
+<body><main class="wrap page">
+<a class="back" href="index.html">← Back to Week 15</a><p class="eyebrow">EXERCISE 02 · MODULES</p><h1>Create and Import a CommonJS Module</h1>
+<section class="work-card"><h2>Try the exported functions</h2><div class="two-col"><div class="field"><label for="a">First number</label><input id="a" type="number" value="12"></div><div class="field"><label for="b">Second number</label><input id="b" type="number" value="4"></div></div>
+<div class="button-row"><button data-op="add">add</button><button data-op="subtract">subtract</button><button data-op="multiply">multiply</button></div><pre id="result" class="output">Choose an operation.</pre></section>
+<section class="work-card"><h2>Key concept</h2><p><code>module.exports</code> exports the reusable math object. Another file imports it with <code>require('./math-utils')</code>.</p><div class="inline-links"><a href="node-projects/exercises/commonjs/math-utils.js">View math-utils.js</a><a href="node-projects/exercises/commonjs/module-demo.js">View module-demo.js</a></div></section>
+<footer>Week 15 · Node.js</footer></main>
+<script>
+const functions={add:(a,b)=>a+b,subtract:(a,b)=>a-b,multiply:(a,b)=>a*b};
+document.querySelectorAll('[data-op]').forEach(button=>button.addEventListener('click',()=>{const a=Number(document.getElementById('a').value),b=Number(document.getElementById('b').value),op=button.dataset.op;document.getElementById('result').textContent=`math.${op}(${a}, ${b}) = ${functions[op](a,b)}`;}));
+</script></body></html>

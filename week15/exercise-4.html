@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configure .gitignore | Week 15</title><link rel="stylesheet" href="week15.css"></head>
+<body><main class="wrap page">
+<a class="back" href="index.html">← Back to Week 15</a><p class="eyebrow">EXERCISE 04 · GIT</p><h1>Configure a .gitignore File</h1>
+<section class="work-card"><h2>Recommended ignore rules</h2><pre class="codebox">node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store</pre><ol><li>Keep <code>node_modules/</code> and <code>.env</code> out of Git.</li><li>Keep a safe <code>.env.example</code> file for setup instructions.</li><li>Commit the source code and package manifest.</li></ol></section>
+<section class="work-card"><h2>Which files should Git ignore?</h2><div class="field"><label for="file-choice">Project file</label><select id="file-choice"><option value="node_modules">node_modules/package.js</option><option value="env">.env</option><option value="example">.env.example</option><option value="server">server.js</option></select></div><button id="check" type="button">Check file</button><pre id="decision" class="output">Choose a file and check it.</pre></section>
+<section class="work-card"><h2>Files</h2><div class="inline-links"><a href="node-projects/node-lab/.gitignore">View .gitignore</a><a href="node-projects/node-lab/.env.example">View .env.example</a></div></section>
+<footer>Week 15 · Node.js</footer></main>
+<script>
+const decisions={node_modules:['Ignored','Installed packages can be restored with npm install.'],env:['Ignored','It may contain private environment values.'],example:['Tracked','It is a safe template for required environment variables.'],server:['Tracked','Source code should be committed.']};
+document.getElementById('check').addEventListener('click',()=>{const key=document.getElementById('file-choice').value;document.getElementById('decision').textContent=`${decisions[key][0]}\n${decisions[key][1]}`;});
+</script></body></html>

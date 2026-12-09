@@ -1,0 +1,1 @@
+A short sample file for the synchronous and asynchronous Node.js file-reading exercise.

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Directory File Report | Week 15</title><link rel="stylesheet" href="week15.css"></head>
+<body><main class="wrap page">
+<a class="back" href="index.html">← Back to Week 15</a><p class="eyebrow">EXERCISE 03 · FILE SYSTEM</p><h1>Build a Directory File Report</h1>
+<section class="work-card"><h2>Sample file report</h2><p>This browser preview illustrates the Node.js console output format.</p><pre class="codebox">(index)  File             Size (bytes)
+0        data.json        137
+1        package.json     234
+2        server.js        2276
+
+Found 3 file(s)</pre></section>
+<section class="work-card"><h2>Try a directory name</h2><div class="field"><label for="directory">Directory argument</label><input id="directory" value="."></div><button id="preview" type="button">Preview command</button><pre id="command-output" class="output">node list-files.js .</pre></section>
+<section class="work-card"><h2>Source file</h2><a href="node-projects/exercises/list-files/list-files.js">View list-files.js</a></section>
+<footer>Week 15 · Node.js</footer></main>
+<script>document.getElementById('preview').addEventListener('click',()=>{const directory=document.getElementById('directory').value||'.';document.getElementById('command-output').textContent=`node list-files.js ${directory}\n\nThe script uses fs.readdir(), fs.stat(), and path.resolve() to build the report.`;});</script></body></html>

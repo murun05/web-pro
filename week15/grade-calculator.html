@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Grade Calculator CLI | Week 15</title><link rel="stylesheet" href="week15.css"></head>
+<body><main class="wrap page">
+<a class="back" href="index.html">← Back to Week 15</a><p class="eyebrow">PRACTICE CHALLENGE · NODE.JS</p><h1>Student Grade Calculator CLI</h1>
+<section class="work-card"><h2>Try the grade calculator</h2><p>Change a score to preview the averaging and letter-grade rules used by the CLI.</p><div id="students"></div><button id="calculate" type="button">Calculate grades</button><pre id="grade-output" class="output">Choose Calculate grades.</pre></section>
+<section class="work-card"><h2>Expected CLI output format</h2><pre class="codebox">┌─────────┬──────────────┬─────────┬───────┐
+│ name    │ Name         │ Average │ Grade │
+├─────────┼──────────────┼─────────┼───────┤
+│ Alex    │ Alex Morgan  │ 85.0    │ B     │
+└─────────┴──────────────┴─────────┴───────┘
+Saved 5 student results to grades.json</pre></section>
+<section class="work-card"><h2>Project files</h2><div class="inline-links"><a href="node-projects/grade-calculator/grades.js">View grades.js</a><a href="node-projects/grade-calculator/students.json">View students.json</a></div></section>
+<footer>Week 15 · Node.js</footer></main>
+<script>
+const samples=[{name:'Alex Morgan',scores:[85,92,78]},{name:'Jamie Lee',scores:[95,88,97]},{name:'Taylor Smith',scores:[76,81,73]},{name:'Jordan Kim',scores:[64,71,68]},{name:'Casey Brown',scores:[52,59,61]}];
+const students=document.getElementById('students');students.innerHTML=samples.map((student,i)=>`<div class="field"><label>${student.name}</label><input id="scores-${i}" value="${student.scores.join(', ')}"></div>`).join('');
+document.getElementById('calculate').addEventListener('click',()=>{const rows=samples.map((student,i)=>{const scores=document.getElementById(`scores-${i}`).value.split(',').map(Number);const average=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0;const grade=average>=90?'A':average>=80?'B':average>=70?'C':average>=60?'D':'F';return `${student.name.padEnd(14)} ${average.toFixed(1).padStart(5)}  ${grade}`;});document.getElementById('grade-output').textContent='Name           Average  Grade\n'+rows.join('\n')+'\n\nSaved 5 student results to grades.json';});
+</script></body></html>

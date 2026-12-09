@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare File Reading Methods | Week 15</title><link rel="stylesheet" href="week15.css">
+</head>
+<body><main class="wrap page">
+  <a class="back" href="index.html">← Back to Week 15</a>
+  <p class="eyebrow">EXERCISE 01 · FILE SYSTEM</p><h1>Compare File Reading Methods</h1>
+  <section class="work-card"><h2>Interactive execution-order walkthrough</h2><p>This visual model shows the order produced by the Node.js script. It does not execute Node.js in the browser.</p>
+    <button id="run" type="button">Run simulated script</button><pre id="timeline" class="output">Press Run simulated script to start.</pre>
+  </section>
+  <section class="work-card"><h2>What to notice</h2><div class="task-grid">
+    <article class="task"><h3>readFileSync</h3><p>The script waits until the file read finishes. The following lines cannot run first.</p></article>
+    <article class="task"><h3>readFile</h3><p>The asynchronous read is started, so the rest of the script continues immediately.</p></article>
+  </div></section>
+  <section class="work-card"><h2>Source file</h2><a href="node-projects/exercises/file-reading/compare.js">View compare.js</a></section>
+  <footer>Week 15 · Node.js</footer>
+</main>
+<script>
+const run=document.getElementById('run'),timeline=document.getElementById('timeline');
+run.addEventListener('click',()=>{timeline.textContent=['1. Script started','2. Synchronous file read finished','3. Starting asynchronous file read','4. This message runs before the async callback','5. Async callback: read finished'].join('\n')});
+</script></body></html>
