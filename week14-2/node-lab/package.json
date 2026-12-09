@@ -1,0 +1,11 @@
+{
+  "name": "week14-2-node-lab",
+  "version": "1.0.0",
+  "description": "Simple Node.js HTTP server for Week 14-2",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "author": "murun05",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": { "dotenv": "^16.4.7" }
+}

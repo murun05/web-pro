@@ -1,0 +1,10 @@
+{
+  "course": "Web Programming",
+  "week": "14-2",
+  "topic": "Node.js HTTP server",
+  "routes": ["/", "/time", "/data"],
+  "student": {
+    "github": "murun05",
+    "skills": ["HTML", "CSS", "JavaScript", "React", "Node.js"]
+  }
+}
