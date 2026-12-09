@@ -1,18 +1,420 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Week 14.2 — Node.js Systems Lab</title>
-<style>
-:root{--ink:#172033;--paper:#f4f1ea;--card:#fffdf8;--lime:#c7ef4b;--coral:#ff7967;--blue:#9bc9ff;--line:#172033}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--paper)}header{border-bottom:3px solid var(--ink);padding:22px 4vw;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;text-transform:uppercase;letter-spacing:.08em}.back{color:inherit;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 13px}.hero{min-height:350px;padding:60px 4vw 46px;border-bottom:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:end}.hero h1{font-size:clamp(56px,10vw,150px);line-height:.78;margin:0;letter-spacing:-.08em}.hero h1 span{color:var(--coral);-webkit-text-stroke:2px var(--ink)}.hero p{max-width:620px;font-size:18px;line-height:1.5}.stamp{aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;background:var(--lime);display:grid;place-content:center;text-align:center;font-weight:900;font-size:28px;transform:rotate(7deg)}main{padding:40px 4vw 80px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.panel{border:3px solid var(--ink);background:var(--card);border-radius:18px;padding:22px;box-shadow:7px 7px 0 var(--ink)}.wide{grid-column:span 8}.side{grid-column:span 4}.links{grid-column:1/-1}.panel h2{margin-top:0;font-size:26px}.panel p{line-height:1.6}.tag{display:inline-block;background:var(--blue);border:2px solid var(--ink);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900;text-transform:uppercase}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.linkcard{display:flex;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-bottom:2px solid var(--ink);padding:14px 4px;font-weight:800}.linkcard span:last-child{font-size:22px}.list a:hover{background:var(--lime)}.work{display:grid;grid-template-columns:1fr 1fr;gap:12px}.work a{color:inherit;text-decoration:none;border:2px solid var(--ink);padding:18px;border-radius:12px;font-weight:900}.work a:nth-child(1){background:var(--lime)}.work a:nth-child(2){background:var(--coral)}.work a:nth-child(3){background:var(--blue)}.work a:nth-child(4){background:#dcc8ff}.footer{border-top:3px solid var(--ink);padding:18px 4vw;font-weight:800}@media(max-width:760px){header{align-items:flex-start}.hero{grid-template-columns:1fr;padding-top:40px}.stamp{width:180px}.wide,.side{grid-column:1/-1}.list,.work{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Week 14.2 — Node.js Systems Lab</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #687083;
+      --paper: #f5f1e8;
+      --surface: #fffdf8;
+      --lime: #c9ef57;
+      --coral: #ff806e;
+      --blue: #a9cdf8;
+      --lavender: #c9baf7;
+      --line: rgba(23, 32, 51, .13);
+      --shadow: 0 18px 50px rgba(23, 32, 51, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 8%, rgba(201, 239, 87, .28), transparent 17rem),
+        linear-gradient(135deg, var(--paper), #faf8f2);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      width: min(1180px, calc(100% - 40px));
+      height: 84px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, .7);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .back-link:hover { transform: translateY(-2px); background: var(--surface); }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 390px;
+      display: grid;
+      grid-template-columns: 1.45fr .55fr;
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      padding: clamp(38px, 6vw, 68px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 14px 0 0 var(--lime);
+      margin-right: 14px;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(58px, 9vw, 112px);
+      line-height: .82;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    h1 span { color: var(--coral); }
+
+    .hero-description {
+      max-width: 610px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.65;
+    }
+
+    .hero-art {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      border-left: 1px solid var(--ink);
+      background: var(--lime);
+    }
+
+    .node-badge {
+      width: clamp(150px, 16vw, 210px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 12px 12px 0 var(--ink);
+      font-family: Georgia, serif;
+      font-size: clamp(52px, 7vw, 82px);
+      font-weight: 800;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 64px 0 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -.04em;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      grid-column: span 4;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      border-radius: 20px;
+      background: var(--surface);
+      text-decoration: none;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .card:nth-child(1), .card:nth-child(5) { background: var(--blue); }
+    .card:nth-child(2), .card:nth-child(6) { background: var(--lime); }
+    .card:nth-child(3), .card:nth-child(7) { background: var(--lavender); }
+    .card:nth-child(4), .card:nth-child(8) { background: #ffd0c7; }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .card-number {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 34px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .card h3 {
+      max-width: 280px;
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 26px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .card-arrow {
+      margin-top: auto;
+      align-self: flex-end;
+      font-size: 22px;
+      transition: transform .2s ease;
+    }
+
+    .card:hover .card-arrow { transform: translate(4px, -4px); }
+
+    .concepts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 18px 0 70px;
+    }
+
+    .concept {
+      min-height: 150px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, .78);
+    }
+
+    .concept code {
+      display: block;
+      margin-bottom: 18px;
+      color: #bd4b3c;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .concept p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 40px));
+      min-height: 100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr 220px; }
+      .card { grid-column: span 6; }
+    }
+
+    @media (max-width: 680px) {
+      .site-header, main, .footer-inner { width: min(100% - 28px, 1180px); }
+      .site-header { height: 72px; }
+      .brand span:last-child { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 34px 24px 42px; }
+      .hero-art {
+        min-height: 220px;
+        border-left: 0;
+        border-top: 1px solid var(--ink);
+      }
+      .node-badge { width: 130px; box-shadow: 8px 8px 0 var(--ink); }
+      .section-heading { margin-top: 46px; }
+      .card { grid-column: 1 / -1; min-height: 190px; }
+      .concepts { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .back-link, .card-arrow { transition: none; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="brand">Murun / Web Pro</div><a class="back" href="../">← All weeks</a></header>
-<section class="hero"><div><p class="tag">Week 14 · Session 2</p><h1>NODE<span>.</span>JS</h1><p>Server-side JavaScript with the built-in HTTP module, CommonJS modules, the file system, and command-line tools.</p></div><div class="stamp">FS / HTTP<br>NODE 2026</div></section>
-<main><div class="grid">
-<section class="panel wide"><p class="tag">Main lab</p><h2>Build a tiny HTTP server</h2><p>Create a local server that serves plain text and JSON. Add routes for <b>/</b>, <b>/time</b>, and <b>/data</b>, then give the server a port through an environment variable.</p><div class="work"><a href="hw-node-server.html">Server homework →</a><a href="node-lab/server.js">View server.js →</a><a href="practice-grade-calculator.html">Grade CLI →</a><a href="hw-portfolio-node.html">Portfolio integration →</a></div></section>
-<section class="panel side"><p class="tag">Node essentials</p><h2>Three building blocks</h2><p><b>http</b> accepts requests.</p><p><b>fs</b> reads and writes files.</p><p><b>module.exports</b> shares code between files.</p></section>
-<section class="panel links"><p class="tag">Practice index</p><h2>Four focused exercises</h2><div class="list"><a class="linkcard" href="e1-readfilesync-vs-readfile.html"><span>01 — Sync vs async file reads</span><span>↗</span></a><a class="linkcard" href="e2-module-exports-vs-exports.html"><span>02 — Module exports patterns</span><span>↗</span></a><a class="linkcard" href="e3-list-files.html"><span>03 — Inspect files and sizes</span><span>↗</span></a><a class="linkcard" href="e4-gitignore-node-modules.html"><span>04 — Ignore dependencies</span><span>↗</span></a></div></section>
-</div></main><div class="footer">WEB PROGRAMMING · NODE.JS FUNDAMENTALS</div>
-</body></html>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark">M</span><span>Murun / Web Pro</span></div>
+    <a class="back-link" href="../">← <span>All weeks</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Week 14 · Session 2</p>
+        <h1 id="page-title">Node<span>.</span>js</h1>
+        <p class="hero-description">Server-side JavaScript with the built-in HTTP module, CommonJS modules, the file system, and live local servers.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="node-badge">JS</div>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Practice &amp; exercises</h2>
+      <span class="count">8 modules</span>
+    </div>
+
+    <section class="cards" aria-label="Week lessons and exercises">
+      <a class="card" href="e1-readfilesync-vs-readfile.html">
+        <span class="card-number">01</span>
+        <h3>Sync vs asynchronous file reading</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="e2-module-exports-vs-exports.html">
+        <span class="card-number">02</span>
+        <h3>module.exports vs exports</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="e3-list-files.html">
+        <span class="card-number">03</span>
+        <h3>List files with the fs module</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="e4-gitignore-node-modules.html">
+        <span class="card-number">04</span>
+        <h3>Ignore node_modules with Git</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="practice-grade-calculator.html">
+        <span class="card-number">05</span>
+        <h3>Practice grade calculator</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="grade-calculator/">
+        <span class="card-number">06</span>
+        <h3>Grade calculator project</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="hw-node-server.html">
+        <span class="card-number">07</span>
+        <h3>Node server homework</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="hw-portfolio-node.html">
+        <span class="card-number">08</span>
+        <h3>Portfolio Node.js homework</h3>
+        <span class="card-arrow">↗</span>
+      </a>
+    </section>
+
+    <div class="section-heading">
+      <h2>Core concepts</h2>
+      <span class="count">The toolkit</span>
+    </div>
+
+    <section class="concepts" aria-label="Core Node.js concepts">
+      <article class="concept">
+        <code>http</code>
+        <p>Creates servers and handles incoming browser requests and routes.</p>
+      </article>
+      <article class="concept">
+        <code>fs</code>
+        <p>Reads and writes files, then delivers their content to the web.</p>
+      </article>
+      <article class="concept">
+        <code>module.exports</code>
+        <p>Shares functions and values between separate JavaScript files.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Web Programming · Node.js Fundamentals</span>
+      <span>Week 14.2</span>
+    </div>
+  </footer>
+</body>
+</html>
